@@ -61,7 +61,9 @@ var CONFIG = {
     gallery: "https://cqxjw-class7-2020-3.pages.dev/gallery.html",
     classwall: "https://cqxjw-class7-2020-3.pages.dev/classwall.html",
     developers: "https://cqxjw-class7-2020-3.pages.dev/developers.html",
-    classmates: "https://cqxjw-class7-2020-3.pages.dev/classmates.html"
+    classmates: "https://cqxjw-class7-2020-3.pages.dev/classmates.html",
+    // 音乐空间（独立站点，无需登录；域名待定，先指向 music.pages.dev）
+    musicSpace: "https://music.pages.dev"
   },
 
   // 登录保持天数
