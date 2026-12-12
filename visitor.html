@@ -501,8 +501,12 @@ function closePhotoViewer(){
    xauth.js 已在 <head> 里同步解析并写入本域 sessionStorage。
    注意：不同域名 sessionStorage 不共享，旧的一次性登录来源标记跨域读不到。 */
 (function(){
-  // 统一用 XAUTH 判断访客身份
-  if(!(window.XAUTH && typeof XAUTH.isGuest === 'function' && XAUTH.isGuest())){
+  // 统一用 XAUTH 判断访客身份（含跨域 URL 携带 guest=1 参数）
+  var guest = window.XAUTH && (
+    (typeof XAUTH.isGuest === 'function' && XAUTH.isGuest()) ||
+    (typeof XAUTH.hasAuthParam === 'function' && XAUTH.hasAuthParam())
+  );
+  if(!guest){
     // 既不是访客也没有登录态 → 回登录页（必须用绝对地址）
     location.href = (window.XAUTH && XAUTH.LOGIN_PAGE) || 'https://cqxjw-class7-2020.pages.dev/login.html';
     return;
