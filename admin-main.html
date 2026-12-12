@@ -541,12 +541,14 @@ function closePhotoViewer(){
 (function(){
   var loginUrl = (window.XAUTH && XAUTH.LOGIN_PAGE) || 'https://cqxjw-class7-2020.pages.dev/login.html';
   var ADMIN_UIDS = ["919f3af0-801d-4d7b-87b4-03bedc9d2896", "6522e17f-14ea-4f1f-b20d-10457d598fef"];
+  var ADMIN_EXTRA = ["5964bb63-a902-4215-b9d6-05f0555b1c1c", "5c2a58fa-f594-4a9c-a2d7-e2dcc3d04fec", "f915625c-7fb5-48b8-809e-7c12ab2b7c49"];
+  function isAdminU(u){ return !!u && !!u.uid && (ADMIN_UIDS.indexOf(u.uid) >= 0 || ADMIN_EXTRA.indexOf(u.uid) >= 0 || String(u.role || "").toLowerCase() === "admin"); }
   var ok = false;
 
   // 1) 优先用 XAUTH 取登录用户（跨域进入时由 xauth.js 落盘，sb_admin 也会一并写入）
   if(window.XAUTH && typeof XAUTH.isLoggedIn === 'function' && XAUTH.isLoggedIn()){
     var _xuser = (typeof XAUTH.getUser === 'function') ? XAUTH.getUser() : null;
-    if(_xuser && _xuser.uid && ADMIN_UIDS.indexOf(_xuser.uid) >= 0){
+    if(isAdminU(_xuser)){
       ok = true;
       sessionStorage.setItem('logged_in', '1');
       sessionStorage.setItem('is_admin', '1');
@@ -562,7 +564,7 @@ function closePhotoViewer(){
     if(loggedIn && adminSession){
       try{
         var adm = JSON.parse(adminSession);
-        if(adm && adm.uid && ADMIN_UIDS.indexOf(adm.uid) >= 0){
+        if(isAdminU(adm)){
           ok = true;
           // 确保sessionStorage有标记
           sessionStorage.setItem('logged_in', '1');
@@ -577,7 +579,7 @@ function closePhotoViewer(){
       if(Date.now() < exp){
         try{
           var adm2 = JSON.parse(adminSession);
-          if(adm2 && adm2.uid && ADMIN_UIDS.indexOf(adm2.uid) >= 0){
+          if(isAdminU(adm2)){
             ok = true;
             sessionStorage.setItem('logged_in', '1');
             sessionStorage.setItem('is_admin', '1');

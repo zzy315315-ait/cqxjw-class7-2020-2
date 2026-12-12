@@ -591,6 +591,12 @@ function downloadCurrentPhoto(){
     }
   }
 
+  // 1b) URL 仍带跨域身份参数：刚跳进来，本地存储落盘可能尚未完成，先放行避免误踢
+  if(!ok && window.XAUTH && typeof XAUTH.hasAuthParam === 'function' && XAUTH.hasAuthParam()){
+    ok = true;
+    sessionStorage.setItem('logged_in', '1');
+  }
+
   // 2) 兼容旧版本地登录态（XAUTH 不存在或未命中时兜底）
   if(!ok){
     // 同时检查sessionStorage和localStorage的登录session
