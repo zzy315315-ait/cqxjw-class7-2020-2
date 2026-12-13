@@ -44,6 +44,8 @@ var AuthCheck = (function(){
     if(window.XAUTH && typeof XAUTH.isLoggedIn === 'function' && XAUTH.isLoggedIn()) return true;
     // URL 仍带跨域身份参数：刚从登录页/其它站跳进来，本地存储落盘可能尚未完成，先视为已登录
     if(window.XAUTH && typeof XAUTH.hasAuthParam === 'function' && XAUTH.hasAuthParam()) return true;
+    // 受限 WebView 存储不可写时，xauth.js 内存会话兜底：本页生命周期内仍认作已登录
+    if(window.XAUTH && typeof XAUTH.hasMemorySession === 'function' && XAUTH.hasMemorySession()) return true;
     var hasSession = localStorage.getItem('sb_session') || localStorage.getItem('sb_admin') || sessionStorage.getItem('sb_session') || sessionStorage.getItem('sb_admin');
     var hasLoginFlag = sessionStorage.getItem('logged_in') || localStorage.getItem('logged_in');
     return !!(hasSession || hasLoginFlag);
@@ -161,12 +163,13 @@ var AuthCheck = (function(){
     }
 
     if(isProtectedPage() && !isLoggedIn()){
-      // 延迟并二次确认：排除受限 WebView 下会话尚未落盘造成的误踢
+      // 延迟并二次确认：排除受限 WebView 下会话尚未落盘造成的误踢；窗口放宽到 1200ms，
+      // 二次确认时若内存会话/访客身份仍在（hasMemorySession）则放行，不踢回。
       setTimeout(function(){
         if(!isLoggedIn()){
           location.href = 'https://cqxjw-class7-2020.pages.dev/login.html';
         }
-      }, 600);
+      }, 1200);
     }
   }
 
