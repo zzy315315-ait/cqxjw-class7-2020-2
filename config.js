@@ -63,7 +63,9 @@ var CONFIG = {
     developers: "https://cqxjw-class7-2020-3.pages.dev/developers.html",
     classmates: "https://cqxjw-class7-2020-3.pages.dev/classmates.html",
     // 音乐空间（独立站点，无需登录；域名待定，先指向 music.pages.dev）
-    musicSpace: "https://music.pages.dev"
+    musicSpace: "https://music.pages.dev",
+    // 影音收藏页（同站，内嵌诀别书音频 + MC 开场动画）
+    musicExtra: "https://cqxjw-class7-2020-2.pages.dev/music-extra.html"
   },
 
   // 登录保持天数
