@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<link rel="icon" type="image/png" href='xiaohui.png'>
+<title>音乐空间 · 影音 | 谢家湾学校2020级7班</title>
+<script src="config.js"></script>
+<script src="xauth.js"></script>
+<script src="auth-check.js"></script>
+<link rel="stylesheet" href="perf.css">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:#050810;color:#e0e6f0;min-height:100vh;line-height:1.6;
+  }
+  .bg-fixed{position:fixed;inset:0;z-index:-2;background:url('starbg.jpg') center/cover no-repeat;filter:brightness(0.35) saturate(1.2)}
+  .bg-overlay{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,8,16,.6) 0%,rgba(5,8,16,.88) 50%,rgba(5,8,16,.95) 100%)}
+
+  .navbar{
+    position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
+    padding:12px 24px;background:rgba(10,14,28,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .nav-brand{display:flex;align-items:center;gap:12px}
+  .nav-logo{width:28px;height:28px;border-radius:8px}
+  .nav-brand-title{font-size:14px;font-weight:600;letter-spacing:.5px;display:block}
+  .nav-brand-sub{font-size:11px;color:#9aa8d0;display:block}
+  .nav-back{
+    display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#e0e6f0;
+    font-size:13px;text-decoration:none;cursor:pointer;
+  }
+  .nav-back:active{background:rgba(255,255,255,.12)}
+
+  .wrap{max-width:760px;margin:0 auto;padding:32px 16px 64px}
+  .page-head{margin-bottom:24px}
+  .page-head h1{font-size:22px;font-weight:700;letter-spacing:.5px;margin-bottom:6px}
+  .page-head p{font-size:13px;color:#9aa8d0}
+
+  .card{
+    background:rgba(20,25,50,.5);border:1px solid rgba(255,255,255,.1);border-radius:16px;
+    padding:20px;margin-bottom:20px;
+  }
+  .card-title{font-size:16px;font-weight:600;margin-bottom:6px}
+  .card-desc{font-size:13px;color:#9aa8d0;margin-bottom:14px}
+  .media-row audio{width:100%;display:block}
+  .media-row video{width:100%;border-radius:12px;background:#000;display:block}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid rgba(123,192,255,.35);
+    background:rgba(74,144,255,.12);color:#7bc0ff;font-size:14px;font-weight:600;cursor:pointer;
+  }
+  .btn:active{background:rgba(74,144,255,.22)}
+  .video-box{margin-top:14px;display:none}
+  .video-box.open{display:block}
+  .hint{font-size:12px;color:#6b769a;margin-top:10px}
+
+  @media(max-width:600px){
+    .navbar{padding:10px 16px}
+    .wrap{padding:24px 12px 48px}
+    .card{padding:16px;border-radius:14px}
+    .page-head h1{font-size:19px}
+  }
+</style>
+</head>
+<body>
+<div class="bg-fixed"></div>
+<div class="bg-overlay"></div>
+
+<nav class="navbar">
+  <div class="nav-brand">
+    <img src='xiaohui.png' class="nav-logo" alt="校徽">
+    <div>
+      <span class="nav-brand-title">谢家湾学校 2020级7班</span>
+      <span class="nav-brand-sub">毕业记忆 · 音乐空间</span>
+    </div>
+  </div>
+  <a class="nav-back" id="backBtn" href="a3x7k2m9p4q8r3t6w1y5u0i2o4.html">← 返回主页</a>
+</nav>
+
+<main class="wrap">
+  <div class="page-head">
+    <h1>音乐空间 · 影音收藏</h1>
+    <p>在这里可以收听班级相关音频、观看纪念短片。</p>
+  </div>
+
+  <!-- 诀别书音频：本地内嵌播放器，不跳转第三方 -->
+  <section class="card">
+    <div class="card-title">🎵 诀别书音频</div>
+    <div class="card-desc">点击下方播放器即可在线收听。</div>
+    <div class="media-row">
+      <audio controls preload="none" src="https://ekfntkpjqzmkibdimtru.supabase.co/storage/v1/object/public/videos/jbs.mp3">
+        您的浏览器不支持音频播放。
+      </audio>
+    </div>
+  </section>
+
+  <!-- 我的世界开场动画：点击查看，同页展开视频 -->
+  <section class="card">
+    <div class="card-title">🎬 我的世界开场动画</div>
+    <div class="card-desc">国外大佬做的我的世界开场动画。</div>
+    <button class="btn" id="videoBtn" type="button">点击查看</button>
+    <div class="video-box" id="videoBox">
+      <video controls preload="none" playsinline src="https://ekfntkpjqzmkibdimtru.supabase.co/storage/v1/object/public/videos/mckc.mp4">
+        您的浏览器不支持视频播放。
+      </video>
+      <div class="hint">视频加载需要一点时间，若未开始请稍候或检查网络。</div>
+    </div>
+  </section>
+</main>
+
+<script src="perf.js" defer></script>
+<script>
+(function(){
+  // 守卫：未登录回登录页（与主站一致，访客不可见）
+  (function(){
+    var loginUrl = (window.XAUTH && XAUTH.LOGIN_PAGE) || 'https://cqxjw-class7-2020.pages.dev/login.html';
+    var ok = false;
+    if(window.XAUTH && typeof XAUTH.isLoggedIn === 'function' && XAUTH.isLoggedIn()){ ok = true; }
+    if(!ok && window.XAUTH && typeof XAUTH.hasAuthParam === 'function' && XAUTH.hasAuthParam()){ ok = true; }
+    if(!ok){
+      var hasSession = localStorage.getItem('sb_session') || localStorage.getItem('sb_admin') ||
+                       sessionStorage.getItem('sb_session') || sessionStorage.getItem('sb_admin');
+      var loggedIn = sessionStorage.getItem('logged_in') || localStorage.getItem('logged_in');
+      if(loggedIn && hasSession){ ok = true; }
+    }
+    if(!ok){ window.location.href = loginUrl; return; }
+  })();
+
+  // 视频“点击查看”：同页展开，不新开窗口
+  var btn = document.getElementById('videoBtn');
+  var box = document.getElementById('videoBox');
+  if(btn && box){
+    btn.addEventListener('click', function(){
+      var open = box.classList.toggle('open');
+      var v = box.querySelector('video');
+      if(open && v){
+        v.play().catch(function(){});
+      }else if(v){
+        v.pause();
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
