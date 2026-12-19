@@ -431,7 +431,8 @@
       <div class="more-item" onclick="XAUTH.go('https://cqxjw-class7-2020-2.pages.dev/music-extra.html')"><span class="icon">🎬</span><span data-zh="音乐空间·影音" data-en="Audio &amp; Video">音乐空间·影音</span></div>
       <div class="more-item" onclick="location.href = GameAuth.buildRedirectUrl('https://my-website-8a7.pages.dev')"><span class="icon">🎮</span><span data-zh="小游戏" data-en="Mini Games">小游戏</span></div>
       <div class="more-item" onclick="XAUTH.go('https://cqxjw-class7-2020-4.pages.dev/ppt-viewer.html')"><span class="icon">📊</span><span data-zh="我们的六年" data-en="Our Six Years">我们的六年</span></div>
-      <div class="more-item" onclick="XAUTH.go('https://cqxjw-class7-2020-3.pages.dev/contact-admin.html')"><span class="icon">📮</span><span data-zh="联系管理员" data-en="Contact Admin">联系管理员</span></div>
+      <div class="more-item" id="menuContact" onclick="XAUTH.go('https://cqxjw-class7-2020-3.pages.dev/contact-admin.html')"><span class="icon">📮</span><span data-zh="联系管理员" data-en="Contact Admin">联系管理员</span></div>
+      <div class="more-item" id="menuManage" style="display:none" onclick="XAUTH.go('https://cqxjw-class7-2020-4.pages.dev/admin-feedback.html')"><span class="icon">🛠️</span><span data-zh="管理反馈" data-en="Manage Feedback">管理反馈</span></div>
       <div class="more-divider"></div>
       <div class="more-item" onclick="location.href = 'https://cqxjw-class7-2020.pages.dev/login.html'"><span class="icon">🏠</span><span data-zh="返回登录页" data-en="Back to Login">返回登录页</span></div>
       <div class="more-item" onclick="XAUTH.go('https://cqxjw-class7-2020-4.pages.dev/settings.html')"><span class="icon">⚙️</span><span data-zh="个人设置" data-en="Settings">个人设置</span></div>
@@ -835,6 +836,14 @@ function fillProfileName(user){
   }).catch(function(){});
 }
 
+function applyRoleMenu(user){
+  var contact = document.getElementById('menuContact');
+  var manage = document.getElementById('menuManage');
+  var isMgr = !!(user && (window.CONFIG && typeof CONFIG.isManager === 'function') && CONFIG.isManager(user));
+  if(contact) contact.style.display = isMgr ? 'none' : 'flex';
+  if(manage) manage.style.display = isMgr ? 'flex' : 'none';
+}
+
 function updateUserInfo(){
   try{
     var navUsername = document.getElementById('navUsername');
@@ -848,6 +857,7 @@ function updateUserInfo(){
     var isVisitor = sessionStorage.getItem('mode') === 'visitor' || sessionStorage.getItem('visitor_verified');
 
     if(user && (user.uid || user.token)){
+      applyRoleMenu(user);
       if(user.name){
         navUsername.textContent = user.name;
         if(navAvatar) navAvatar.textContent = user.name.charAt(0);

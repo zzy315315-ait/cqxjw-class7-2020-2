@@ -418,7 +418,6 @@
       <div class="more-item" onclick="XAUTH.go('https://cqxjw-class7-2020-3.pages.dev/developers.html')"><span class="icon">👨‍💻</span><span data-zh="开发者名单" data-en="Developers">开发者名单</span></div>
       <div class="more-item" onclick="XAUTH.go('https://cqxjw-class7-2020-2.pages.dev/music-extra.html')"><span class="icon">🎬</span><span data-zh="音乐空间·影音" data-en="Audio &amp; Video">音乐空间·影音</span></div>
       <div class="more-item" onclick="location.href = GameAuth.buildRedirectUrl('https://my-website-8a7.pages.dev')"><span class="icon">🎮</span><span data-zh="小游戏" data-en="Mini Games">小游戏</span></div>
-      <div class="more-item" onclick="XAUTH.go('https://cqxjw-class7-2020-3.pages.dev/contact-admin.html')"><span class="icon">📮</span><span data-zh="联系管理员" data-en="Contact Admin">联系管理员</span></div>
       <div class="more-divider"></div>
       <div class="more-item" onclick="XAUTH.go('https://cqxjw-class7-2020-4.pages.dev/admin-feedback.html')"><span class="icon">📨</span><span data-zh="反馈管理" data-en="Feedback Management">反馈管理</span></div>
       <div class="more-item" onclick="XAUTH.go('https://cqxjw-class7-2020-4.pages.dev/admin-leaderboard.html')"><span class="icon">🏆</span><span data-zh="排行榜管理" data-en="Leaderboard Management">排行榜管理</span></div>
@@ -541,9 +540,15 @@ function closePhotoViewer(){
 /* 跨域跳转时 ?auth=… 已在 <head> 由 xauth.js 同步解析并写入本域存储，这里不需要自己解密 */
 (function(){
   var loginUrl = (window.XAUTH && XAUTH.LOGIN_PAGE) || 'https://cqxjw-class7-2020.pages.dev/login.html';
-  var ADMIN_UIDS = ["919f3af0-801d-4d7b-87b4-03bedc9d2896", "6522e17f-14ea-4f1f-b20d-10457d598fef"];
-  var ADMIN_EXTRA = ["5964bb63-a902-4215-b9d6-05f0555b1c1c", "5c2a58fa-f594-4a9c-a2d7-e2dcc3d04fec", "f915625c-7fb5-48b8-809e-7c12ab2b7c49"];
-  function isAdminU(u){ return !!u && !!u.uid && (ADMIN_UIDS.indexOf(u.uid) >= 0 || ADMIN_EXTRA.indexOf(u.uid) >= 0 || String(u.role || "").toLowerCase() === "admin"); }
+  function isAdminU(u){
+    if(typeof XAUTH !== 'undefined' && typeof XAUTH.isManager === 'function') return XAUTH.isManager(u);
+    if(!u || !u.uid) return false;
+    var S = ["919f3af0-801d-4d7b-87b4-03bedc9d2896", "6522e17f-14ea-4f1f-b20d-10457d598fef", "f915625c-7fb5-48b8-809e-7c12ab2b7c49"];
+    var L = ["5964bb63-a902-4215-b9d6-05f0555b1c1c", "5c2a58fa-f594-4a9c-a2d7-e2dcc3d04fec"];
+    var rid = String(u.uid).toLowerCase();
+    return ['admin','super_admin'].indexOf(String(u.role||'').toLowerCase()) >= 0 ||
+      S.concat(L).map(function(x){return x.toLowerCase();}).indexOf(rid) >= 0;
+  }
   var ok = false;
 
   // 1) 优先用 XAUTH 取登录用户（跨域进入时由 xauth.js 落盘，sb_admin 也会一并写入）
@@ -559,7 +564,8 @@ function closePhotoViewer(){
   // 2) 兼容旧版本地管理员登录态（XAUTH 不存在或未命中时兜底）
   if(!ok){
     // 同时检查sessionStorage和localStorage的管理员session
-    var adminSession = localStorage.getItem('sb_admin') || sessionStorage.getItem('sb_admin');
+    var adminSession = localStorage.getItem('sb_admin') || sessionStorage.getItem('sb_admin')
+      || localStorage.getItem('sb_session') || sessionStorage.getItem('sb_session');
     var loggedIn = sessionStorage.getItem('logged_in') || localStorage.getItem('logged_in');
 
     if(loggedIn && adminSession){
