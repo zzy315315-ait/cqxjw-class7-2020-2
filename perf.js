@@ -103,8 +103,14 @@
     }
   }
 
-  /* ---------- 5. 退出登录：立即跳转，避免卡顿 ---------- */
+  /* ---------- 5. 退出登录：先上报退出事件，再立即跳转 ---------- */
   function fastLogout() {
+    // 1) 先上报 logout 事件到服务端，供跨域站点识别“已退出”；必须在清本地存储之前取用户身份
+    try {
+      if (window.XAUTH && typeof XAUTH.reportEvent === 'function') {
+        XAUTH.reportEvent('logout');
+      }
+    } catch (e) {}
     try {
       var keys = ['sb_session', 'sb_admin', 'sb_user', 'logged_in', 'login_expire', 'is_admin',
         'visitor_verified', 'mode', 'visitor_from_login', 'bgm_state', 'bgm_muted', 'bgm_played',
